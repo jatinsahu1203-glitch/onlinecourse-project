@@ -9,5 +9,19 @@
 <p>Your Score: {{ score }}%</p>
 <p>Correct Answers: {{ correct }} / {{ total }}</p>
 
+<h3>Exam Details:</h3>
+<ul>
+    {% for choice in submission.choices.all %}
+        <li>
+            {{ choice.choice_text }} -
+            {% if choice.is_correct %}
+                Correct
+            {% else %}
+                Wrong
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
 </body>
 </html>

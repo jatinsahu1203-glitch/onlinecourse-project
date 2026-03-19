@@ -1,26 +1,36 @@
 from django.contrib import admin
-from .models import Course, Lesson, Enrollment, Question, Choice, Submission
+from .models import Course, Lesson, Enrollment, Question, Choice, Submission, Instructor, Learner
 
-# Inline for choices
+
 class ChoiceInline(admin.TabularInline):
     model = Choice
 
-# Inline for questions
+
 class QuestionInline(admin.TabularInline):
     model = Question
 
-# Question admin
+
+class LessonInline(admin.TabularInline):
+    model = Lesson
+
+
 class QuestionAdmin(admin.ModelAdmin):
     inlines = [ChoiceInline]
 
-# Lesson admin
+
 class LessonAdmin(admin.ModelAdmin):
     inlines = [QuestionInline]
 
-# Register models
-admin.site.register(Course)
+
+class CourseAdmin(admin.ModelAdmin):
+    inlines = [LessonInline]
+
+
+admin.site.register(Course, CourseAdmin)
 admin.site.register(Lesson, LessonAdmin)
 admin.site.register(Enrollment)
 admin.site.register(Question, QuestionAdmin)
 admin.site.register(Choice)
 admin.site.register(Submission)
+admin.site.register(Instructor)
+admin.site.register(Learner)
